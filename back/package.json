@@ -1,0 +1,12 @@
+{
+  "name": "aleidas-coffee-back",
+  "version": "1.0.0",
+  "description": "Backend Aleida's Coffee",
+  "main": "index.js",
+  "scripts": {
+    "start": "json-server --watch db.json --port 3000"
+  },
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}

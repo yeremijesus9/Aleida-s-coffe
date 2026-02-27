@@ -1,27 +1,47 @@
-# Instrucciones de despliegue
+# Instrucciones de Despliegue 🚀
 
 ## Objetivo
-Este documento explica cómo preparar el proyecto para producción. Nos detenemos en la generación del **build**, que es el paquete optimizado y listo para subir a cualquier servidor.
 
-## Comando para Build
-El proceso es siempre el mismo, independientemente de la herramienta (Vite, Webpack, etc.):
+Este documento detalla el proceso para poner nuestro proyecto **Aleida's Coffee** en producción. Al ser un proyecto basado en **HTML5, CSS3 y JavaScript vanilla**, no requiere de un proceso de compilación o build complejo. Los archivos fuente son directamente los que se sirven al usuario.
 
-```bash
-npm run build
-```
-Este comando crea una carpeta `dist/` con todo listo para pasárselo a un servidor web.
+## Requisitos Previos
 
-## Contenido de la Carpeta de Build
-La carpeta generada contendrá:
-*   **`index.html`**: El archivo HTML procesado, con los enlaces a CSS y JS inyectados y optimizados.
-*   **`assets/`**: Una subcarpeta con todos los archivos JavaScript y CSS minificados y renombrados.
-*   Copias optimizadas de los archivos estáticos de la carpeta `public/`.
+Antes de desplegar, asegúrate de que:
 
-## Regla de Despliegue
-**Solo se despliega el contenido de la carpeta `dist/``.** Nunca se suben la carpeta `src/`, `node_modules/` o los archivos de configuración del entorno de desarrollo.
+1.  **Rutas relativas:** Todas las referencias a imágenes, estilos y scripts utilicen rutas relativas consistentes.
+2.  **Activos optimizados:** Las imágenes deben estar comprimidas para asegurar una carga rápida.
+3.  **Cross-browser testing:** El sitio ha sido probado en los navegadores principales.
 
-## Verificación Local
-Antes de desplegar, puedes verificar que el build funciona correctamente localmente con:
-```bash
-npm run preview
-```
+## Opciones de Despliegue
+
+### 1. GitHub Pages (Recomendado)
+
+Es la opción más sencilla si el código ya está en un repositorio de GitHub.
+
+- Ve a la pestaña **Settings** de tu repositorio.
+- En el menú lateral, selecciona **Pages**.
+- En "Build and deployment", elige la rama `main` (o la principal) y la carpeta `/` (root).
+- Haz clic en **Save**. En unos minutos, el sitio estará live.
+
+### 2. Netlify / Vercel
+
+Ambas plataformas ofrecen despliegue continuo mediante "Drag & Drop" o conexión con Git.
+
+- **Netlify:** Simplemente arrastra la carpeta raíz del proyecto al panel de control de Netlify.
+- **Vercel:** Usa el comando `vercel` en la terminal o conecta tu repositorio para despliegues automáticos al hacer `push`.
+
+## Estructura de Archivos para Producción
+
+Para este proyecto, los archivos esenciales para el servidor son:
+
+- `index.html` (Punto de entrada)
+- `index.css` (Estilos visuales)
+- `index.js` (Lógica de interacción)
+- Cualquier carpeta de activos (como `img/` o `assets/` si se añadieran).
+
+## Verificación de Producción
+
+Una vez desplegado, verifica:
+
+- **HTTPS:** Que el sitio cargue con certificado de seguridad (SSL).
+- **Enlaces:** Que todos los botones y links de navegación funcionen correctamente en el entorno real.

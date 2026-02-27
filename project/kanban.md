@@ -1,29 +1,35 @@
 # Kanban del Proyecto
 
-## Tareas Preparadas
+## HU-CAF-001 — Landing Page Aleida's Coffee
 
 ---
 
-## Sprint 1: Lanzamiento Base
-
-- TK-001-01 Configurar estructura base y estilos globales (HTML/CSS)
-- TK-001-02 Implementar Navbar con navegación requerida
-- TK-001-03 Diseñar sección de Inicio (Hero) con estética premium
-- TK-001-04 Crear sección "Sobre nosotros" con narrativa de marca
-- TK-001-05 Desarrollar grilla visual para el "Menú"
-- TK-001-06 Implementar secciones de "Horario" y "Contacto"
-- TK-001-07 Optimización final y animaciones sutiles
-
 ### Backlog
+
+<!-- Tareas que se harán después de terminar las secciones principales -->
+
+- HU-CAF-001-08 · Optimización de Assets
+- HU-CAF-001-09 · SEO y Accesibilidad
+- HU-CAF-001-10 · Pruebas Multi-dispositivo
+- HU-CAF-001-11 · Despliegue en GitHub Pages
+- HU-CAF-001-12 · Documentación Técnica
+- HU-CAF-001-13 · Cierre de Proyecto
 
 ### Pending
 
-<!-- Tareas priorizadas y listas para comenzar -->
+<!-- Siguiente tarea a empezar cuando termine la que está en Doing -->
+
+- HU-CAF-001-04 · Sección Menú
+- HU-CAF-001-05 · Sección Horario
+- HU-CAF-001-06 · Sección Contacto
 
 ### Doing
 
-<!-- Tareas en progreso -->
+<!-- Tarea actualmente en progreso -->
 
 ### Done
 
-<!-- Tareas completadas en este sprint -->
+- ~~HU-CAF-001-01 · Configuración del proyecto~~
+- ~~HU-CAF-001-02 · Sección Hero~~
+- ~~HU-CAF-001-07 · Nav y Footer (componentes separados)~~
+- ~~HU-CAF-001-03 · Sección Sobre Nosotros~~

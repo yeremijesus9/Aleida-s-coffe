@@ -8,7 +8,10 @@
       name="description"
       content="Bienvenido a Aleida's Coffee. Disfruta del mejor café artesanal en un ambiente acogedor."
     />
-    <link rel="stylesheet" href="index.css" />
+    <!-- Estilos -->
+    <link rel="stylesheet" href="src/css/style.css" />
+    <link rel="stylesheet" href="src/css/nav.css" />
+    <link rel="stylesheet" href="src/css/footer.css" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,23 +26,8 @@
     />
   </head>
   <body>
-    <header id="main-header">
-      <nav class="navbar" id="navbar">
-        <div class="logo">
-          <a href="#inicio">ALEIDA'S<span>COFFEE</span></a>
-        </div>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#inicio" class="nav-item">Inicio</a></li>
-          <li><a href="#sobre-nosotros" class="nav-item">Sobre nosotros</a></li>
-          <li><a href="#menu" class="nav-item">Menú</a></li>
-          <li><a href="#horario" class="nav-item">Horario</a></li>
-          <li><a href="#contacto" class="nav-item">Contacto</a></li>
-        </ul>
-        <div class="mobile-menu-btn" id="mobile-menu-btn">
-          <i class="fas fa-bars"></i>
-        </div>
-      </nav>
-    </header>
+    <!-- Nav: inyectado dinámicamente por main.js -->
+    <div id="nav-container"></div>
 
     <main>
       <!-- Section Inicio / Hero -->
@@ -62,15 +50,37 @@
         </div>
       </section>
 
+      <!-- Section Sobre Nosotros -->
+      <section id="sobre-nosotros" class="about">
+        <div class="container about-container">
+          <div class="about-image">
+            <img src="src/assets/about-image.png" alt="Ambiente de Aleida's Coffee" class="reveal">
+          </div>
+          <div class="about-content">
+            <span class="sub-title">Nuestra Historia</span>
+            <h2 class="section-title">Pasión en cada grano, <span>tradición en cada taza.</span></h2>
+            <p>
+              Aleida's Coffee nació de un sueño sencillo: crear un espacio donde el aroma del café recién 
+              tostado se mezclara con la calidez de un hogar. Lo que comenzó como un pequeño rincón para 
+              amantes del café, se ha convertido en un referente de calidad y dedicación.
+            </p>
+            <p>
+              Seleccionamos meticulosamente cada grano de fincas sostenibles, asegurando que cada sorbo 
+              cuente una historia de esfuerzo y excelencia. En Aleida's, no solo servimos café, 
+              cultivamos momentos inolvidables.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- Other sections will be added in future steps -->
     </main>
 
-    <footer>
-      <div class="footer-content">
-        <p>&copy; 2026 Aleida's Coffee. Todos los derechos reservados.</p>
-      </div>
-    </footer>
+    <!-- Footer: inyectado dinámicamente por main.js -->
+    <div id="footer-container"></div>
 
-    <script src="index.js"></script>
+    <!-- Scripts: primero los módulos de sección, luego el orquestador -->
+    <script src="src/js/nav.js"></script>
+    <script src="src/js/main.js"></script>
   </body>
 </html>

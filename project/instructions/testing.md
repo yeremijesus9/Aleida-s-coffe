@@ -1,48 +1,62 @@
-# Instrucciones para testing
+# Estrategia de Testing 🧪
 
-## Principios
-*   **Unitarios con el código**: Los tests unitarios se escriben junto al archivo que prueban.
-*   **Otros tests separados**: Tests de integración, E2E y otros van en una carpeta dedicada.
-*   **Nomenclatura clara**: Usa el sufijo `.test.js` para identificar tests fácilmente.
+Este documento detalla cómo asegurar la calidad del código en **Aleida's Coffee** mediante pruebas automatizadas.
 
-## Estructura de Carpetas
+## 1. Tipos de Tests y Ubicación
 
-### Tests Unitarios
-Coloca el archivo de test **en la misma carpeta** que el módulo que prueba.
+### A. Tests Unitarios (Co-localizados)
 
-```
-src/
-├── utils/
-│   ├── math.js          # Módulo con lógica
-│   └── math.test.js     # SU test unitario (misma carpeta)
-├── services/
-│   ├── api.js
-│   └── api.test.js
-└── app.js
-```
+Se utilizan para probar funciones aisladas (lógica de cálculo, formateadores, validadores).
 
-### Otros Tipos de Tests
-Todos los demás tests se organizan dentro de la carpeta `/tests/` en la raíz del proyecto.
+- **Ubicación**: En la misma carpeta que el archivo que prueban.
+- **Nombre**: `nombre-archivo.test.js`.
+- **Ejemplo**:
+  ```
+  src/js/
+  ├── validators.js
+  └── validators.test.js
+  ```
 
-```
-proyecto/
-├── src/                 # Código fuente
-├── tests/               # TODOS los demás tests
-│   ├── integration/     # Tests de integración
-│   ├── e2e/            # Tests de extremo a extremo
-│   └── fixtures/        # Datos de prueba para los tests
-└── ...
-```
+### B. Tests de Integración y E2E
 
-## Convenciones de Nombres
-*   Para **tests unitarios**: `<nombre-del-modulo>.test.js` (ej: `calculadora.test.js`).
-*   **No uses** `.spec.js` como sufijo para mantener consistencia.
-*   En `/tests/`, nombra los archivos o carpetas de forma descriptiva (ej: `checkout.flow.e2e.js`).
+Prueban cómo interactúan varios componentes o el flujo completo del usuario.
 
+- **Ubicación**: Carpeta raíz `/tests/`.
+- **Estructura**:
+  ```
+  Aleida-s-coffe/
+  ├── tests/
+  │   ├── integration/  # Pruebas de interacción con el back/db.json
+  │   └── e2e/          # Flujos completos (Playwright/Cypress)
+  └── ...
+  ```
 
+## 2. Testing con Backend (Mock API)
 
-## Comando para Ejecutar Tests
-Ejecuta todos los tests del proyecto con:
+Al usar **JSON Server** en `back/`, las pruebas deben:
+
+1.  Iniciar el servidor mock antes de las pruebas de integración.
+2.  Validar que las peticiones `fetch` en el frontend manejen correctamente los datos de `db.json`.
+3.  Asegurar que los errores de red (404, 500) se gestionen visualmente en la interfaz.
+
+## 3. Herramientas Recomendadas
+
+- **Jest**: Nuestro framework principal para tests unitarios y de integración.
+- **Playwright/Cypress**: Para tests E2E que verifiquen el renderizado real en el navegador.
+
+## 4. Comandos de Ejecución
+
+Configura estos scripts en tu `package.json` raíz:
+
 ```bash
+# Ejecutar todos los tests con Jest
 npm test
+
+# Ejecutar tests en modo observador (watch)
+npm run test:watch
 ```
+
+## 5. Criterios de Calidad
+
+- **No se despliega sin pasar tests**: El flujo definido en `workflow.md` exige que los tests E2E pasen para dar una tarea por terminada.
+- **Legibilidad**: Los tests deben servir como documentación del comportamiento esperado.
