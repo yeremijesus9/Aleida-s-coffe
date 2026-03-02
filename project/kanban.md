@@ -21,7 +21,6 @@
 
 - HU-CAF-001-04 · Sección Menú
 - HU-CAF-001-05 · Sección Horario
-- HU-CAF-001-06 · Sección Contacto
 
 ### Doing
 
@@ -31,5 +30,6 @@
 
 - ~~HU-CAF-001-01 · Configuración del proyecto~~
 - ~~HU-CAF-001-02 · Sección Hero~~
+- ~~HU-CAF-001-06 · Sección Contacto~~
 - ~~HU-CAF-001-07 · Nav y Footer (componentes separados)~~
 - ~~HU-CAF-001-03 · Sección Sobre Nosotros~~

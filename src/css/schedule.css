@@ -1,0 +1,95 @@
+/* schedule.css - Estilos para la sección de Horario */
+
+.schedule {
+    padding: 120px 0;
+    background-color: var(--dark-bg);
+}
+
+.schedule-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.schedule-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 500px;
+}
+
+.schedule-list-wrapper {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+    border: 1px solid transparent;
+}
+
+.schedule-item .day {
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.schedule-item .hours {
+    color: var(--text-muted);
+}
+
+/* Highlight Current Day */
+.schedule-item.current-day {
+    background: rgba(212, 163, 115, 0.1);
+    border-color: var(--primary-color);
+}
+
+.schedule-item.current-day .day {
+    color: var(--primary-color);
+}
+
+.schedule-item.current-day .hours {
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .schedule-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 60px;
+    }
+
+    .schedule-content p {
+        margin: 0 auto;
+    }
+
+    .schedule-list-wrapper {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .schedule {
+        padding: 80px 0;
+    }
+
+    .schedule-item {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+}
